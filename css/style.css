@@ -762,3 +762,27 @@ a.btn-cta{ text-decoration: none; }
   .btn-cta--hero::after{ animation: none !important; }
   .btn-cta--hero{ opacity: 1; transform: none; }
 }
+
+/* ---------- BOTÕES EM UMA LINHA ---------- */
+.btn-cta{
+  white-space: nowrap;
+}
+.btn-cta--hero{
+  letter-spacing: .01em;
+  gap: 8px;
+}
+@media (max-width: 720px){
+  .btn-cta--hero{
+    font-size: 13.5px;
+    letter-spacing: 0;
+    padding: 18px 14px;
+    gap: 6px;
+  }
+  .btn-cta--hero .btn-cta__arrow{
+    width: 15px;
+    height: 15px;
+  }
+  .btn-cta{
+    font-size: 15px;
+  }
+}
