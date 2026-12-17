@@ -505,6 +505,52 @@ button{ font-family: inherit; cursor: pointer; }
   text-decoration: none;
 }
 
+/* ---------- PRICE / PROMO ---------- */
+.price-box{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0 0 6px;
+}
+.price-old{
+  margin: 0;
+  font-size: 15px;
+  color: var(--muted);
+}
+.price-old s{ text-decoration: line-through; }
+.price-now{
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #111;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.price-badge{
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--red);
+  border-radius: 999px;
+  padding: 4px 10px;
+  letter-spacing: .02em;
+}
+.price-timer{
+  margin: 6px 0 0;
+  font-size: 14px;
+  color: #2b3340;
+}
+.price-timer strong{
+  font-variant-numeric: tabular-nums;
+  color: var(--red);
+  font-weight: 800;
+}
+
 /* ---------- RESPONSIVE ---------- */
 @media (max-width: 720px){
   .page{

@@ -512,3 +512,47 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
 });
+
+
+/* ---------------- PROMO COUNTDOWN ----------------
+ * Fim real da promoção: 17/12/2026 às 23:59:59, hora de Luanda (UTC+1).
+ * Para mudar o fim, altera a data abaixo (formato UTC).
+ */
+document.addEventListener('DOMContentLoaded', () => {
+
+  const PROMO_END = Date.UTC(2026, 11, 17, 22, 59, 59); // 23:59:59 WAT = 22:59:59 UTC
+
+  const countdownEl = document.getElementById('promoCountdown');
+  if (!countdownEl) return;
+
+  const pad = (n) => String(n).padStart(2, '0');
+
+  let timer = null;
+
+  function tick() {
+    const diff = PROMO_END - Date.now();
+
+    if (diff <= 0) {
+      countdownEl.textContent = 'terminada';
+      const now = document.querySelector('.price-now');
+      const badge = document.querySelector('.price-badge');
+      const old = document.querySelector('.price-old');
+      if (badge) badge.remove();
+      if (old) old.remove();
+      if (now) now.firstChild.textContent = '9.800 Kz ';
+      if (timer) clearInterval(timer);
+      return;
+    }
+
+    const h = Math.floor(diff / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+
+    countdownEl.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+  }
+
+  tick();
+  if (PROMO_END - Date.now() > 0) {
+    timer = setInterval(tick, 1000);
+  }
+});
