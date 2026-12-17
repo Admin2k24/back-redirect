@@ -534,12 +534,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (diff <= 0) {
       countdownEl.textContent = 'terminada';
-      const now = document.querySelector('.price-now');
-      const badge = document.querySelector('.price-badge');
-      const old = document.querySelector('.price-old');
-      if (badge) badge.remove();
-      if (old) old.remove();
-      if (now) now.firstChild.textContent = '9.800 Kz ';
       if (timer) clearInterval(timer);
       return;
     }
