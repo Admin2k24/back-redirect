@@ -515,12 +515,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 /* ---------------- PROMO COUNTDOWN ----------------
- * Fim real da promoção: 17/12/2026 às 23:59:59, hora de Luanda (UTC+1).
+ * Fim real da promoção: 18/12/2026 às 12:41 UTC (24h a partir de 17/12/2026 09:41, hora de São Paulo).
  * Para mudar o fim, altera a data abaixo (formato UTC).
  */
 document.addEventListener('DOMContentLoaded', () => {
 
-  const PROMO_END = Date.UTC(2026, 11, 17, 22, 59, 59); // 23:59:59 WAT = 22:59:59 UTC
+  const PROMO_END = Date.UTC(2026, 11, 18, 12, 41, 0); // 18/12/2026 12:41 UTC
 
   const countdownEl = document.getElementById('promoCountdown');
   if (!countdownEl) return;
