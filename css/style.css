@@ -568,3 +568,14 @@ button{ font-family: inherit; cursor: pointer; }
   .carousel__track{ scroll-behavior: auto; }
   .btn-cta, .btn-whatsapp{ transition: none; animation: none; }
 }
+
+/* Preço em destaque dentro da secção "O que recebes" */
+.trust-box .price-box{
+  margin: 26px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+.trust-box .price-old{ font-size: 15px; }
+.trust-box .price-now{ font-size: 46px; }
+.trust-box .price-badge{ font-size: 13px; }
+.trust-box .price-timer{ font-size: 15px; }
