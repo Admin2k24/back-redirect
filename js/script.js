@@ -522,8 +522,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const PROMO_END = Date.UTC(2026, 11, 18, 12, 41, 0); // 18/12/2026 12:41 UTC
 
-  const countdownEl = document.getElementById('promoCountdown');
-  if (!countdownEl) return;
+  const countdownEls = document.querySelectorAll('.promo-countdown');
+  if (!countdownEls.length) return;
 
   const pad = (n) => String(n).padStart(2, '0');
 
@@ -533,7 +533,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const diff = PROMO_END - Date.now();
 
     if (diff <= 0) {
-      countdownEl.textContent = 'terminada';
+      countdownEls.forEach((el) => { el.textContent = 'terminada'; });
       if (timer) clearInterval(timer);
       return;
     }
@@ -542,7 +542,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
 
-    countdownEl.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    const text = `${pad(h)}:${pad(m)}:${pad(s)}`;
+    countdownEls.forEach((el) => { el.textContent = text; });
   }
 
   tick();

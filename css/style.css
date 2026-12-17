@@ -611,3 +611,52 @@ button{ font-family: inherit; cursor: pointer; }
   }
   .page{ padding-bottom: 110px; }
 }
+
+/* ---------- FECHAMENTO ---------- */
+.closing{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+  padding: 32px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  top: 0;
+}
+.closing__title{
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #111;
+  text-wrap: balance;
+}
+.closing__list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+  color: #2b3340;
+  text-align: left;
+}
+.closing__list li::before{
+  content: "✓ ";
+  color: var(--green-check);
+  font-weight: 700;
+}
+.closing__price{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.closing__price .price-now{ font-size: 42px; }
+.closing .cta-block__note{ margin: 0; }
