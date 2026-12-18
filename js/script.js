@@ -514,40 +514,34 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-/* ---------------- PROMO COUNTDOWN ----------------
- * Fim real da promoção: 18/12/2026 às 12:41 UTC (24h a partir de 17/12/2026 09:41, hora de São Paulo).
- * Para mudar o fim, altera a data abaixo (formato UTC).
+/* ---------------- CONTADOR DIÁRIO ----------------
+ * A promoção termina todos os dias à meia-noite (hora de São Paulo, UTC-3)
+ * e recomeça no dia seguinte. O valor vem do relógio, por isso é igual
+ * para todos os visitantes. Não há armazenamento por visitante.
  */
 document.addEventListener('DOMContentLoaded', () => {
-
-  const PROMO_END = Date.UTC(2026, 11, 18, 12, 41, 0); // 18/12/2026 12:41 UTC
-
   const countdownEls = document.querySelectorAll('.promo-countdown');
   if (!countdownEls.length) return;
 
+  const SP_OFFSET_MS = 3 * 60 * 60 * 1000; // UTC-3
+
+  function nextMidnightSP(now) {
+    const sp = new Date(now - SP_OFFSET_MS);
+    return Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + 1) + SP_OFFSET_MS;
+  }
+
   const pad = (n) => String(n).padStart(2, '0');
 
-  let timer = null;
-
   function tick() {
-    const diff = PROMO_END - Date.now();
-
-    if (diff <= 0) {
-      countdownEls.forEach((el) => { el.textContent = 'terminada'; });
-      if (timer) clearInterval(timer);
-      return;
-    }
-
+    const now = Date.now();
+    const diff = nextMidnightSP(now) - now;
     const h = Math.floor(diff / 3600000);
     const m = Math.floor((diff % 3600000) / 60000);
     const s = Math.floor((diff % 60000) / 1000);
-
     const text = `${pad(h)}:${pad(m)}:${pad(s)}`;
     countdownEls.forEach((el) => { el.textContent = text; });
   }
 
   tick();
-  if (PROMO_END - Date.now() > 0) {
-    timer = setInterval(tick, 1000);
-  }
+  setInterval(tick, 1000);
 });
