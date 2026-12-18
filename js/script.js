@@ -512,36 +512,3 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
 });
-
-
-/* ---------------- CONTADOR DIÁRIO ----------------
- * A promoção termina todos os dias à meia-noite (hora de São Paulo, UTC-3)
- * e recomeça no dia seguinte. O valor vem do relógio, por isso é igual
- * para todos os visitantes. Não há armazenamento por visitante.
- */
-document.addEventListener('DOMContentLoaded', () => {
-  const countdownEls = document.querySelectorAll('.promo-countdown');
-  if (!countdownEls.length) return;
-
-  const SP_OFFSET_MS = 3 * 60 * 60 * 1000; // UTC-3
-
-  function nextMidnightSP(now) {
-    const sp = new Date(now - SP_OFFSET_MS);
-    return Date.UTC(sp.getUTCFullYear(), sp.getUTCMonth(), sp.getUTCDate() + 1) + SP_OFFSET_MS;
-  }
-
-  const pad = (n) => String(n).padStart(2, '0');
-
-  function tick() {
-    const now = Date.now();
-    const diff = nextMidnightSP(now) - now;
-    const h = Math.floor(diff / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    const text = `${pad(h)}:${pad(m)}:${pad(s)}`;
-    countdownEls.forEach((el) => { el.textContent = text; });
-  }
-
-  tick();
-  setInterval(tick, 1000);
-});
